@@ -83,18 +83,55 @@ $$('.cal[data-n]').forEach(ul=>{const n=+ul.dataset.n,base=Date.UTC(now.y,now.m,
   for(let k=0;k<400&&out.length<n;k++){const t=new Date(base+k*864e5),r=rules(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate());r.forEach(x=>{if(out.length<n)out.push({t,k,x})})}
   ul.innerHTML=out.map(({t,k,x})=>`<li class="${k===0?'today':''}"><div class="d"><b>${t.getUTCDate()}</b><span>${Ms[t.getUTCMonth()]}</span></div><div class="t"><em>${esc(x[2])} · ${k===0?'today':k===1?'tomorrow':W[t.getUTCDay()]+', in '+k+' days'}</em><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div></li>`).join('')});
 
-/* appointment form -> WhatsApp */
-const f=$('form.ap');
-if(f){const dy=$('[name=day]',f);if(dy)dy.min=`${now.y}-${String(now.m+1).padStart(2,'0')}-${String(now.d).padStart(2,'0')}`;
-  const pre=new URLSearchParams(location.search).get('service');if(pre){const s=$('[name=service]',f);$$('option',s).forEach(o=>{if(o.value===pre)s.value=pre})}
-  f.addEventListener('submit',e=>{e.preventDefault();const g=n=>($('[name='+n+']',f)||{}).value?.trim()||'',er=$('.err',f);
-    const nm=g('name'),ph=g('phone');
-    if(!nm){er.textContent='Please enter your name.';$('[name=name]',f).focus();return}
-    if(ph.replace(/\D/g,'').length<10){er.textContent='Please enter a 10-digit mobile number.';$('[name=phone]',f).focus();return}
-    er.textContent='';let day='';if(g('day')){const[y,m,d]=g('day').split('-').map(Number);const t=new Date(Date.UTC(y,m-1,d));day=`${W[t.getUTCDay()]}, ${d} ${Ms[m-1]} ${y}`}
-    const L=['Hello SS Jena & Co., I would like to book an appointment.','','Name: '+nm,'Mobile: '+ph,'Service: '+g('service'),'Meeting: '+g('mode')];
-    if(day)L.push('Preferred day: '+day);if(g('message'))L.push('Note: '+g('message'));
-    const url='https://wa.me/919087555447?text='+encodeURIComponent(L.join('\n'));const w=window.open(url,'_blank','noopener');if(!w)location.href=url})}
+/* booking form (3 steps) -> WhatsApp */
+const bk=$('#bk');
+if(bk){
+  const st={service:'',mode:'At the office',day:'',slot:''};let step=1;
+  const err=$('.err',bk),prog=$$('.prog li',bk),steps=$$('.stp',bk),back=$('.back',bk),next=$('.next',bk),send=$('.send',bk);
+  const pick=(btn,grp)=>{$$('[aria-pressed]',grp).forEach(b=>b.setAttribute('aria-pressed',b===btn));err.textContent=''};
+  /* services */
+  const tiles=$('.tiles',bk);
+  tiles.addEventListener('click',ev=>{const t=ev.target.closest('.tile');if(!t)return;pick(t,tiles);st.service=t.dataset.v;setTimeout(()=>go(2),180)});
+  const pre=new URLSearchParams(location.search).get('service');
+  if(pre){const t=$(`.tile[data-k="${CSS.escape(pre)}"]`,tiles);if(t){pick(t,tiles);st.service=t.dataset.v}}
+  /* mode + slot */
+  $$('.seg',bk).forEach(g=>g.addEventListener('click',ev=>{const o=ev.target.closest('.opt');if(!o)return;pick(o,g);st[g.dataset.g]=o.dataset.v}));
+  /* next 7 working days (Mon–Sat) in India time */
+  const dg=$('.days',bk),base=Date.UTC(now.y,now.m,now.d),late=now.h*60+now.min>=1080,list=[];
+  for(let k=late?1:0;list.length<7&&k<14;k++){const t=new Date(base+k*864e5);if(t.getUTCDay()!==0)list.push({t,k})}
+  dg.innerHTML=list.map(({t,k})=>{const lbl=`${W[t.getUTCDay()]}, ${t.getUTCDate()} ${Ms[t.getUTCMonth()]}`;return `<button type="button" class="day" data-v="${lbl}" aria-pressed="false"><small>${k===0?'Today':k===1?'Tomorrow':W[t.getUTCDay()]}</small><b>${t.getUTCDate()}</b><span>${Ms[t.getUTCMonth()]}</span></button>`}).join('');
+  dg.addEventListener('click',ev=>{const d=ev.target.closest('.day');if(!d)return;pick(d,dg);st.day=d.dataset.v});
+  /* summary */
+  const sum=$('.sum',bk);
+  const drawSum=()=>{sum.innerHTML=`<dt>Service</dt><dd>${esc(st.service)}</dd><dt>Meeting</dt><dd>${esc(st.mode)}</dd><dt>When</dt><dd>${esc(st.day)}${st.slot?', '+esc(st.slot):''}</dd><button type="button">Change</button>`;$('button',sum).onclick=()=>go(1)};
+  const go=n=>{
+    if(n>step){
+      if(step===1&&!st.service){err.textContent='Please choose a service.';return}
+      if(step===2&&!st.day){err.textContent='Please pick a day.';return}
+      if(step===2&&!st.slot){err.textContent='Please pick a preferred time.';return}
+    }
+    err.textContent='';step=n;
+    steps.forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
+    prog.forEach((p,k)=>{p.classList.toggle('on',k===n-1);p.classList.toggle('done',k<n-1)});
+    back.hidden=n===1;next.hidden=n===3;send.hidden=n!==3;
+    if(n===3){drawSum();setTimeout(()=>$('#bk-n').focus({preventScroll:true}),50)}
+    const top=bk.getBoundingClientRect().top;if(top<70)scrollBy({top:top-110,behavior:reduce?'auto':'smooth'});
+  };
+  next.addEventListener('click',()=>go(step+1));back.addEventListener('click',()=>go(step-1));
+  $('#bk-p').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'');if(v.length>10&&/^(91|0)/.test(v))v=v.replace(/^(91|0)/,'');e.target.value=v.slice(0,10)});
+  bk.addEventListener('submit',ev=>{ev.preventDefault();
+    if(step<3){go(step+1);return}
+    const nm=$('#bk-n').value.trim(),ph=$('#bk-p').value.replace(/\D/g,''),msg=$('#bk-m').value.trim();
+    if(nm.length<2){err.textContent='Please enter your name.';$('#bk-n').focus();return}
+    if(!/^[6-9]\d{9}$/.test(ph)){err.textContent='Please enter a valid 10-digit mobile number.';$('#bk-p').focus();return}
+    err.textContent='';
+    const L=['Hello SS Jena & Co., I would like to book an appointment.','','*Service:* '+st.service,'*Meeting:* '+st.mode,'*Day:* '+st.day,'*Time:* '+st.slot,'*Name:* '+nm,'*Mobile:* +91 '+ph];
+    if(msg)L.push('*Note:* '+msg);
+    const url='https://wa.me/919087555447?text='+encodeURIComponent(L.join('\n'));
+    const w=window.open(url,'_blank','noopener');if(!w)location.href=url});
+  if(pre&&st.service&&location.hash==='#book')go(2);
+  if('IntersectionObserver' in window&&matchMedia('(max-width:900px)').matches){new IntersectionObserver(es=>document.body.classList.toggle('form-in',es[0].isIntersecting),{threshold:.15}).observe(bk)}
+}
 
 /* live Google map on the real site */
 const mp=$('.map[data-q]');
