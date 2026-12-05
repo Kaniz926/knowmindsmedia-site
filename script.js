@@ -144,7 +144,7 @@ window.kmLeadGuard = (function () {
       data.delete('Interested in');
       data.append('Interested in', picks.join(', '));
       if (window.kmLeadGuard) window.kmLeadGuard.tag(data);
-      btn.disabled = true; btn.textContent = 'Sending…';
+      btn.dataset.label = btn.dataset.label || btn.textContent; btn.disabled = true; btn.textContent = 'Sending…';
       msg.className = 'form-msg'; msg.textContent = '';
       fetch('https://formsubmit.co/ajax/hello@knowmindsmedia.com', { method: 'POST', headers: { 'Accept': 'application/json' }, body: data })
         .then(function (r) { return r.json().then(function (d) { if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || 'failed'); }); })
@@ -155,7 +155,7 @@ window.kmLeadGuard = (function () {
           btn.textContent = 'Request sent';
         })
         .catch(function () {
-          btn.disabled = false; btn.textContent = 'Request my free demo';
+          btn.disabled = false; btn.textContent = btn.dataset.label || 'Request my free demo';
           msg.className = 'form-msg err';
           msg.innerHTML = 'Sorry, that didn\'t go through. Please email us at <a href="mailto:hello@knowmindsmedia.com">hello@knowmindsmedia.com</a>.';
         });
