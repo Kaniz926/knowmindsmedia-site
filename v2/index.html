@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KnowMinds Media | Web &amp; App Development Studio</title>
+<meta name="description" content="KnowMinds Media builds custom websites, mobile apps and AI automation for businesses in India and worldwide. See 13 live demo apps and book a free demo.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#000000">
+<style>
+:root{
+  --ink:#1d1d1f; --ink2:#424245; --muted:#6e6e73; --line:#d2d2d7; --soft:#f5f5f7;
+  --blue:#0071e3; --blue-h:#0077ed; --link:#0066cc; --link-d:#2997ff;
+  --dark:#161617; --dark2:#1d1d1f; --dark-line:#333336;
+  --r:18px; --max:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.47;letter-spacing:-.022em;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.eyebrow{display:block;font-size:14px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--link);margin-bottom:14px}
+h1,h2,h3,h4{font-weight:600;letter-spacing:-.015em;line-height:1.08;color:inherit}
+h2.sec{font-size:clamp(32px,4.4vw,48px);margin-bottom:12px}
+.sub{font-size:clamp(18px,2vw,21px);color:var(--muted);max-width:640px}
+.arrow::after{content:"→";display:inline-block;margin-left:.3em;transition:transform .2s}
+.arrow:hover::after{transform:translateX(3px)}
+.arrow:hover{text-decoration:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;font-weight:500;font-size:17px;padding:12px 24px;border-radius:980px;border:0;cursor:pointer;transition:background .2s,transform .2s;font-family:inherit;letter-spacing:-.01em;white-space:nowrap}
+.btn:hover{background:var(--blue-h);text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn.sm{font-size:14px;padding:7px 16px}
+.btn.white{background:#fff;color:var(--ink)}
+.btn.white:hover{background:#e8e8ed}
+.btn.ghost-d{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #6e6e73}
+.btn.ghost-d:hover{box-shadow:inset 0 0 0 1px #fff}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.86);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+nav{max-width:var(--max);margin:0 auto;padding:0 24px;height:52px;display:flex;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;color:#f5f5f7;font-weight:600;font-size:16px;letter-spacing:-.01em}
+.logo:hover{text-decoration:none}
+.logo img{width:34px;height:auto}
+nav ul{list-style:none;display:flex;gap:26px;margin:0 auto}
+nav ul a{color:#d2d2d7;font-size:13px;font-weight:400}
+nav ul a:hover{color:#fff;text-decoration:none}
+nav ul li.m-only{display:none}
+.menu-btn{display:none;background:none;border:0;color:#f5f5f7;cursor:pointer;padding:6px;margin-left:auto}
+.menu-btn svg{width:22px;height:22px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;text-align:center;padding:110px 0 120px;background:#fff}
+.hero canvas,.hero svg.flow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(42px,7vw,80px);line-height:1.04;letter-spacing:-.025em;max-width:900px;margin:0 auto 22px}
+.hero h1 .grad{background:linear-gradient(90deg,#0071e3,#7a5cff 55%,#00a3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{margin:0 auto 34px;max-width:680px;font-size:clamp(19px,2.2vw,24px);color:var(--ink2)}
+.hero-actions{display:flex;gap:22px;justify-content:center;align-items:center;flex-wrap:wrap}
+.hero-actions .arrow{font-size:17px}
+.hero small{display:block;margin-top:18px;color:var(--muted);font-size:14px}
+.flow path{fill:none;stroke-width:1.2;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 6s ease forwards, drift 18s ease-in-out infinite alternate}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(-18px)}}
+
+/* proof strip */
+.proof{background:var(--soft);padding:42px 0}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.proof b{display:block;font-size:clamp(28px,3.2vw,40px);font-weight:600;letter-spacing:-.02em}
+.proof span{color:var(--muted);font-size:15px}
+
+/* section shells */
+section.s{padding:110px 0}
+.s.soft{background:var(--soft)}
+.s.dark{background:var(--dark);color:#f5f5f7}
+.s.dark .sub{color:#a1a1a6}
+.s.dark .eyebrow{color:var(--link-d)}
+.s.dark a{color:var(--link-d)}
+.s-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+
+/* featured case */
+.feat{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center;padding-bottom:56px;border-bottom:1px solid var(--dark-line)}
+.feat-visual{border-radius:var(--r);background:radial-gradient(120% 120% at 20% 10%,#1c3a8a 0%,#0b1640 55%,#060a1f 100%);padding:34px;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
+.win{width:100%;background:#fff;border-radius:12px;box-shadow:0 30px 60px rgba(0,0,0,.45);color:var(--ink);overflow:hidden;font-size:13px}
+.win-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid #ececf0;background:#fafafc}
+.win-bar i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.win-bar i:nth-child(2){background:#febc2e}.win-bar i:nth-child(3){background:#28c840}
+.win-bar b{margin-left:10px;font-weight:600;font-size:12px;color:var(--muted)}
+.win-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.win-col{padding:16px}
+.win-col+.win-col{border-left:1px solid #ececf0;background:#fbfbfd}
+.wl{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
+.msg{background:#f1f1f4;border-radius:12px 12px 12px 4px;padding:8px 11px;margin-bottom:8px;max-width:92%;line-height:1.35}
+.msg.me{background:#0071e3;color:#fff;border-radius:12px 12px 4px 12px;margin-left:auto}
+.stp{display:flex;align-items:center;gap:9px;padding:7px 0;line-height:1.3}
+.stp .d{width:18px;height:18px;border-radius:50%;background:#e8f1fd;color:#0071e3;font-size:11px;font-weight:700;display:grid;place-items:center;flex:none}
+.stp.ok .d{background:#e3f7ea;color:#16a34a}
+.feat-text .tag{color:var(--link-d);font-size:15px;font-weight:500;margin-bottom:10px;display:block}
+.feat-text h3{font-size:clamp(28px,3vw,36px);margin-bottom:16px}
+.feat-text p{color:#a1a1a6;font-size:19px;margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chips span{font-size:13px;color:#d2d2d7;border:1px solid var(--dark-line);border-radius:980px;padding:5px 12px}
+
+/* app grid */
+.apps-head{display:flex;justify-content:space-between;align-items:baseline;margin:56px 0 26px;gap:16px;flex-wrap:wrap}
+.apps-head h3{font-size:24px}
+.apps-head p{color:#a1a1a6;font-size:15px}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.app{display:block;color:#f5f5f7;border-radius:var(--r);overflow:hidden;background:var(--dark2);transition:transform .3s,background .3s}
+.app:hover{text-decoration:none;transform:translateY(-4px);background:#232326}
+.app .pic{aspect-ratio:960/561;overflow:hidden;background:#000}
+.app .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.app:hover .pic img{transform:scale(1.04)}
+.app .meta{padding:18px 20px 20px}
+.app .ptag{font-size:13px;color:#a1a1a6}
+.app h4{font-size:19px;margin:4px 0 6px;color:#f5f5f7}
+.app small{display:block;color:#a1a1a6;font-size:14px;line-height:1.4;margin-bottom:10px}
+.app .go{color:var(--link-d);font-size:15px}
+.apps .app.more{display:none}
+.apps.all .app.more{display:block}
+.show-all{margin:30px auto 0;display:flex}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc-card{border-radius:var(--r);background:var(--soft);padding:34px 30px;display:flex;flex-direction:column;min-height:330px;transition:transform .3s,box-shadow .3s}
+.svc-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.07)}
+.svc-card .ic{width:46px;height:46px;border-radius:12px;background:#fff;display:grid;place-items:center;margin-bottom:22px;color:var(--blue)}
+.svc-card .ic svg{width:24px;height:24px}
+.svc-card .lbl{font-size:14px;color:var(--muted);margin-bottom:6px}
+.svc-card h3{font-size:26px;margin-bottom:12px}
+.svc-card p{color:var(--ink2);font-size:16px;margin-bottom:18px}
+.svc-card ul{list-style:none;margin-bottom:22px}
+.svc-card li{font-size:15px;color:var(--ink2);padding:5px 0 5px 22px;position:relative}
+.svc-card li::before{content:"";position:absolute;left:2px;top:12px;width:8px;height:8px;border-radius:50%;background:var(--blue);opacity:.7}
+.svc-card .arrow{margin-top:auto;font-size:16px}
+.svc-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.svc-mini div{border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.svc-mini b{display:block;font-size:17px;margin-bottom:4px}
+.svc-mini span{color:var(--muted);font-size:15px}
+
+/* steps */
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:10px}
+.steps3 .n{color:var(--link);font-size:15px;font-weight:600;margin-bottom:12px;display:block}
+.steps3 h3{font-size:22px;margin-bottom:10px}
+.steps3 p{color:var(--ink2);font-size:16px}
+
+/* automations */
+.auto{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:8px}
+.auto div{background:#fff;border-radius:14px;padding:22px}
+.auto b{display:block;font-size:16px;margin-bottom:6px}
+.auto span{font-size:14px;color:var(--muted);line-height:1.45;display:block}
+
+/* demo form */
+.demo{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+.demo-intro h2{font-size:clamp(32px,4vw,44px);margin-bottom:16px}
+.demo-intro p{color:var(--ink2);font-size:18px;margin-bottom:24px}
+.ticks{list-style:none}
+.ticks li{padding:7px 0 7px 30px;position:relative;color:var(--ink2)}
+.ticks li::before{content:"✓";position:absolute;left:0;top:7px;width:20px;height:20px;border-radius:50%;background:#e8f1fd;color:var(--blue);font-size:12px;font-weight:700;display:grid;place-items:center}
+.demo-form{background:var(--soft);border-radius:22px;padding:32px;display:grid;gap:16px}
+.demo-form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.demo-form label{display:grid;gap:7px;font-size:14px;font-weight:600;color:var(--ink)}
+.demo-form .opt{font-weight:400;color:var(--muted)}
+.demo-form input,.demo-form select,.demo-form textarea{font:inherit;font-size:16px;font-weight:400;letter-spacing:-.01em;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;transition:border-color .15s,box-shadow .15s}
+.demo-form input:focus,.demo-form select:focus,.demo-form textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,113,227,.15)}
+.demo-form .invalid{border-color:#e30000;background:#fff5f5}
+.demo-form fieldset{border:0;display:grid;gap:10px}
+.demo-form legend{font-size:14px;font-weight:600;margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills.invalid{outline:1px solid #e30000;outline-offset:6px;border-radius:10px}
+.pills label{display:block;cursor:pointer}
+.pills input{position:absolute;opacity:0;width:1px;height:1px}
+.pills span{display:inline-block;font-size:14px;font-weight:500;padding:8px 14px;border-radius:980px;background:#fff;border:1px solid var(--line);transition:all .15s}
+.pills input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.pills input:focus-visible+span{box-shadow:0 0 0 4px rgba(0,113,227,.25)}
+.demo-form .btn{width:100%;padding:14px}
+.demo-form .btn:disabled{opacity:.6;cursor:default}
+.form-msg{font-weight:500;font-size:15px;min-height:1.2em}
+.form-msg.ok{color:#0a6b2e;background:#e3f7ea;border-radius:12px;padding:14px 16px}
+.form-msg.err{color:#c00}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* faq */
+.faq{max-width:760px;margin:0 auto}
+.faq h2{text-align:center;margin-bottom:40px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:24px 40px 24px 0;font-weight:600;font-size:19px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);color:var(--blue);font-size:26px;font-weight:300;transition:transform .25s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details p{color:var(--ink2);padding:0 40px 24px 0;font-size:17px}
+
+/* closing cta */
+.close{background:var(--dark2);color:#f5f5f7;text-align:center;padding:110px 0}
+.close h2{font-size:clamp(36px,5vw,56px);margin-bottom:14px}
+.close p{color:#a1a1a6;font-size:21px;margin-bottom:34px}
+.close .acts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.close small{display:block;color:#86868b;margin-top:22px;font-size:14px}
+
+/* footer */
+footer{background:var(--soft);color:var(--muted);font-size:13px;padding:56px 0 30px}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;padding-bottom:30px;border-bottom:1px solid var(--line)}
+footer .logo{color:var(--ink);margin-bottom:12px}
+footer h4{color:var(--ink);font-size:13px;margin-bottom:12px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a{color:var(--ink2)}
+footer p{line-height:1.6}
+.copy{padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* sticky bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(245,245,247,.88);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s ease}
+.bar.on{transform:none}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:62px;gap:16px}
+.bar span{font-size:15px;font-weight:500}
+
+#bg-fx,.progress{display:none!important}
+/* reveal (script.js adds .in) */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.flow path{animation:none;stroke-dashoffset:0}}
+
+/* responsive */
+@media (max-width:960px){
+  .feat,.demo{grid-template-columns:1fr;gap:36px}
+  .apps,.svc,.svc-mini{grid-template-columns:1fr 1fr}
+  .auto{grid-template-columns:1fr 1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  nav ul{display:none;position:absolute;top:52px;left:0;right:0;flex-direction:column;gap:0;background:#000;padding:8px 24px 18px}
+  nav ul.open{display:flex}
+  nav ul a{display:block;padding:12px 0;font-size:17px;color:#f5f5f7;border-bottom:1px solid #222}
+  nav ul li.m-only{display:block}
+  .menu-btn{display:block}
+  nav>.btn{display:none}
+  section.s,.close{padding:80px 0}
+  .hero{padding:80px 0 90px}
+  .proof .wrap{grid-template-columns:1fr 1fr}
+  .apps,.svc,.svc-mini,.steps3,.auto{grid-template-columns:1fr}
+  .steps3{gap:30px}
+  .demo-form{padding:22px}
+  .demo-form .row{grid-template-columns:1fr}
+  .win-body{grid-template-columns:1fr}
+  .win-col+.win-col{border-left:0;border-top:1px solid #ececf0}
+  .bar span{font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a class="logo" href="/v2/"><img src="/img/logo.webp" alt="KnowMinds Media logo" width="51" height="40">KnowMinds Media</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#automation">Automation</a></li>
+      <li><a href="#process">How we work</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="/post-requirement.html">Post a requirement</a></li>
+      <li class="m-only"><a href="#demo">Book a free demo</a></li>
+    </ul>
+    <a class="btn sm" href="#demo">Book a free demo</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <svg class="flow" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#0071e3" stop-opacity="0"/><stop offset=".5" stop-color="#0071e3" stop-opacity=".35"/><stop offset="1" stop-color="#7a5cff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#00a3ff" stop-opacity="0"/><stop offset=".5" stop-color="#00a3ff" stop-opacity=".28"/><stop offset="1" stop-color="#0071e3" stop-opacity="0"/></linearGradient>
+    </defs>
+    <path stroke="url(#g1)" d="M-40 420 C 220 260, 420 560, 720 380 S 1180 160, 1480 300"/>
+    <path stroke="url(#g2)" d="M-40 460 C 260 300, 460 600, 740 420 S 1200 200, 1480 340" style="animation-delay:.4s,0s"/>
+    <path stroke="url(#g1)" d="M-40 500 C 300 340, 500 620, 760 460 S 1220 240, 1480 380" style="animation-delay:.8s,0s"/>
+    <path stroke="url(#g2)" d="M-40 180 C 200 80, 480 320, 760 200 S 1180 40, 1480 140" style="animation-delay:.2s,0s"/>
+    <path stroke="url(#g1)" d="M-40 220 C 240 120, 520 360, 790 240 S 1220 80, 1480 180" style="animation-delay:.6s,0s"/>
+  </svg>
+  <div class="wrap">
+    <span class="eyebrow">Web &amp; app development studio</span>
+    <h1>Websites and apps built <span class="grad">around your business.</span></h1>
+    <p class="sub">We design and build custom websites, mobile apps and AI automations for growing businesses in India and around the world.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#demo">Book a free demo</a>
+      <a class="arrow" href="#work">See 13 live demo apps</a>
+    </div>
+    <small>15 minutes on a call or WhatsApp. Free, no obligation.</small>
+  </div>
+</section>
+
+<div class="proof">
+  <div class="wrap">
+    <div><b>10+</b><span>custom projects delivered</span></div>
+    <div><b>13</b><span>live demo apps you can try</span></div>
+    <div><b>Days</b><span>to go live, not months</span></div>
+    <div><b>India · USA</b><span>clients, 100% online</span></div>
+  </div>
+</div>
+
+<!-- WORK -->
+<section class="s dark" id="work">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <div><span class="eyebrow">Selected projects</span><h2 class="sec">Work that brings in bookings and orders.</h2></div>
+      <a class="arrow" href="#all-apps">View all demo apps</a>
+    </div>
+
+    <div class="feat reveal">
+      <div class="feat-visual" aria-hidden="true">
+        <div class="win">
+          <div class="win-bar"><i></i><i></i><i></i><b>Bright Smart Clinic · AI front desk</b></div>
+          <div class="win-body">
+            <div class="win-col">
+              <div class="wl">New enquiry</div>
+              <div class="msg">Hi, do you have a slot for teeth cleaning this week?</div>
+              <div class="msg me">Yes! Thursday 10:30 AM or Friday 4 PM. Which works for you?</div>
+              <div class="msg">Friday 4 PM please</div>
+            </div>
+            <div class="win-col">
+              <div class="wl">n8n workflow</div>
+              <div class="stp ok"><span class="d">✓</span>Enquiry received</div>
+              <div class="stp ok"><span class="d">✓</span>AI agent qualifies lead</div>
+              <div class="stp ok"><span class="d">✓</span>Follow-up scheduled</div>
+              <div class="stp"><span class="d">4</span>Appointment request to clinic</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="feat-text">
+        <span class="tag">Bright Smart Clinic · Dental practice, USA</span>
+        <h3>An AI front desk that never misses a patient.</h3>
+        <p>We built AI agents and n8n workflows that respond to new patient enquiries, follow up with leads and send appointment requests to the clinic.</p>
+        <div class="chips"><span>AI agents</span><span>n8n workflows</span><span>Lead follow-up</span><span>Healthcare</span></div>
+        <a class="arrow" href="#demo">Get something like this</a>
+      </div>
+    </div>
+
+    <div class="apps-head reveal" id="all-apps">
+      <h3>Live demo apps. Click any one to try it.</h3>
+      <p>Each one is a working app with its own design and flow.</p>
+    </div>
+    <div class="apps" id="apps">
+      <a class="app reveal" href="/shop/" target="_blank" rel="noopener"><div class="pic"><img src="/img/p-shop.webp" alt="Kalinga Bazaar online store demo" loading="lazy" width="960" height="561"></div><div class="meta"><span class="ptag">E-commerce</span><h4>Kalinga Bazaar</h4><small>Online store with cart, coupons and checkout</small><span class="go arrow">Try the app</span></div></a>
+      <a class="app reveal" href="/clinic/" target="_blank" rel="noopener"><div class="pic"><img src="/img/p-clinic.webp" alt="Sehat Clinic booking demo" loading="lazy" width="960" height="561"></div><div class="meta"><span class="ptag">Healthcare</span><h4>Sehat Clinic</h4><small>Symptom-first booking with live token queue</small><span class="go arrow">Try the app</span></div></a>
+      <a class="app reveal" href="/roadways-trips/" target="_blank" rel="noopener"><div class="pic"><img src="/img/p-roadways.webp" alt="Roadways Trips bus booking demo" loading="lazy" width="960" height="561"></div><div class="meta"><span class="ptag">Travel</span><h4>Roadways Trips</h4><small>Bus booking, live tracking and admin panel</small><span class="go arrow">Try the app</span></div></a>
+      <a class="app reveal" href="/food/" target="_blank" rel="noopener"><div class="pic"><img src="/img/p-food.webp" alt="Tiffin Tales food ordering demo" loading="lazy" width="960" height="561"></div><div class="meta"><span class="ptag">Restaurants</span><h4>Tiffin Tales</h4><small>Build-your-own thali and live delivery tracker</small><span class="go arrow">Try the app</span></div></a>
+      <a class="app reveal" href="/crm/" target="_blank" rel="noopener"><div class="pic"><img src="/img/p-crm.webp" alt="LeadLoop CRM demo" loading="lazy" width="960" height="561"></div><div class="meta"><span class="ptag">CRM</span><h4>LeadLoop CRM</h4><small>Drag-and-drop pipeline and lead timeline</small><span class="go arrow">Try the app</span></div></a>
+      <a class="app reveal" href="/stays/" target="_blank" rel="noopener"><div class="pic"><img src="/img/p-stays.webp" alt="Konark Stays hotel booking demo" loading="lazy" width="960" height="561"></div><div class="meta"><span class="ptag">Hospitality</span><h4>Konark Stays</h4><small>Experience-first hotel booking with voucher</small><span class="go arrow">Try the app</span></div></a>
+      <a class="app more" href="/homes/" target="_blank" rel="noopener"><div class="pic"><img src="/img/p-homes.webp" alt="Ghar Finder real estate demo" loading="lazy" width="960" height="561"></div><div class="meta"><span class="ptag">Real estate</span><h4>Ghar Finder</h4><small>Guided search, compare tray and EMI calculator</small><span class="go arrow">Try the app</span></div></a>
+      <a class="app more" href="/banks/" target="_blank" rel="noopener"><div class="pic"><img src="/img/p-banks.webp" alt="Kosha Bank demo" loading="lazy" width="960" height="561"></div><div class="meta"><span class="ptag">Banking</span><h4>Kosha Bank</h4><small>MPIN login, payments and spending insights</small><span class="go arrow">Try the app</span></div></a>
+      <a class="app more" href="/pharmacy/" target="_blank" rel="noopener"><div class="pic"><img src="/img/p-pharmacy.webp" alt="Aushadh Plus pharmacy demo" loading="lazy" width="960" height="561"></div><div class="meta"><span class="ptag">Pharmacy</span><h4>Aushadh Plus</h4><small>Prescription upload, generics and refill reminders</small><span class="go arrow">Try the app</span></div></a>
+      <a class="app more" href="/learn/" target="_blank" rel="noopener"><div class="pic"><img src="/img/p-learn.webp" alt="Gyan Path learning demo" loading="lazy" width="960" height="561"></div><div class="meta"><span class="ptag">Education</span><h4>Gyan Path</h4><small>Lessons, timed quiz and downloadable certificate</small><span class="go arrow">Try the app</span></div></a>
+      <a class="app more" href="/flights/" target="_blank" rel="noopener"><div class="pic"><img src="/img/p-flights.webp" alt="Aakash Trips flight booking demo" loading="lazy" width="960" height="561"></div><div class="meta"><span class="ptag">Travel</span><h4>Aakash Trips</h4><small>Fare calendar, seat map and boarding pass</small><span class="go arrow">Try the app</span></div></a>
+      <a class="app more" href="/rides/" target="_blank" rel="noopener"><div class="pic"><img src="/img/p-rides.webp" alt="Sawari ride booking demo" loading="lazy" width="960" height="561"></div><div class="meta"><span class="ptag">Transport</span><h4>Sawari</h4><small>Live route map, driver tracking and OTP</small><span class="go arrow">Try the app</span></div></a>
+      <a class="app more" href="/events/" target="_blank" rel="noopener"><div class="pic"><img src="/img/p-events.webp" alt="Utsav Passes event tickets demo" loading="lazy" width="960" height="561"></div><div class="meta"><span class="ptag">Events</span><h4>Utsav Passes</h4><small>Ticket tiers, QR passes and add to calendar</small><span class="go arrow">Try the app</span></div></a>
+    </div>
+    <button class="btn ghost-d show-all" type="button" id="show-all" aria-controls="apps" aria-expanded="false">Show all 13 apps</button>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="s" id="services">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <div><span class="eyebrow">Services</span><h2 class="sec">What we build.</h2><p class="sub">One team for your website, your app and the automations behind them.</p></div>
+    </div>
+    <div class="svc">
+      <div class="svc-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+        <span class="lbl">For customers to find and contact you</span>
+        <h3>Website development</h3>
+        <p>Fast, mobile-friendly websites built to show up on Google.</p>
+        <ul><li>Business and service websites</li><li>E-commerce stores</li><li>Booking and enquiry forms</li></ul>
+        <a class="arrow" href="#demo">Start a website</a>
+      </div>
+      <div class="svc-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+        <span class="lbl">For bookings, orders and daily work</span>
+        <h3>App development</h3>
+        <p>Android, iOS and cross-platform apps your customers and staff actually use.</p>
+        <ul><li>Booking and ordering apps</li><li>Customer portals and CRMs</li><li>Admin panels and dashboards</li></ul>
+        <a class="arrow" href="#demo">Start an app</a>
+      </div>
+      <div class="svc-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V3M9 13h.01M15 13h.01M9 16h6"/></svg></div>
+        <span class="lbl">For replies and follow-ups that run 24×7</span>
+        <h3>AI &amp; automation</h3>
+        <p>AI agents and n8n workflows that answer, qualify and follow up for you.</p>
+        <ul><li>AI receptionists and chat agents</li><li>WhatsApp automation</li><li>Lead follow-up workflows</li></ul>
+        <a class="arrow" href="#automation">See automations</a>
+      </div>
+    </div>
+    <div class="svc-mini">
+      <div class="reveal"><b>Google Business Profile</b><span>Listing setup, photos and reviews so nearby customers find you.</span></div>
+      <div class="reveal"><b>Social media &amp; ads</b><span>Instagram management and ad campaigns that bring calls and walk-ins.</span></div>
+      <div class="reveal"><b>Hosting &amp; support</b><span>We handle setup, hosting, updates and fixes so you don't have to.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOMATION -->
+<section class="s soft" id="automation">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <div><span class="eyebrow">Automation</span><h2 class="sec">Workflows that work while you're busy.</h2><p class="sub">Built with n8n, WhatsApp and AI, connected to the tools you already use: Google Sheets, Calendar, website forms and Meta ads.</p></div>
+    </div>
+    <div class="auto">
+      <div class="reveal"><b>Website lead follow-up</b><span>Form submitted → owner alerted on WhatsApp → customer thanked → follow-up after 2 days.</span></div>
+      <div class="reveal"><b>Appointment reminders</b><span>Booking confirmed on WhatsApp, reminders 24 hours and 2 hours before.</span></div>
+      <div class="reveal"><b>Google review requests</b><span>After a visit, WhatsApp asks for feedback and sends happy customers your review link.</span></div>
+      <div class="reveal"><b>Meta lead ads routing</b><span>New Facebook or Instagram lead → Google Sheet → WhatsApp welcome → staff alert.</span></div>
+      <div class="reveal"><b>AI WhatsApp assistant</b><span>Answers common questions in the customer's language and hands over to staff.</span></div>
+      <div class="reveal"><b>Daily business summary</b><span>Every morning, AI summarises bookings, leads and orders and sends it to you.</span></div>
+      <div class="reveal"><b>Payment reminders</b><span>Polite WhatsApp reminders before and after an invoice is due.</span></div>
+      <div class="reveal"><b>Patient follow-up</b><span>Check-ins and recall reminders for dental and medical clinics.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="s" id="process">
+  <div class="wrap">
+    <div class="s-head reveal"><div><span class="eyebrow">How we work</span><h2 class="sec">Three steps. No technical headaches.</h2></div></div>
+    <div class="steps3">
+      <div class="reveal"><span class="n">01</span><h3>Agree on scope</h3><p>A short call to understand your business. You get a clear plan, price and timeline.</p></div>
+      <div class="reveal"><span class="n">02</span><h3>Build and review</h3><p>We build quickly and share working previews so you can give feedback as we go.</p></div>
+      <div class="reveal"><span class="n">03</span><h3>Launch and manage</h3><p>We go live, then keep everything running, updated and improving.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO FORM -->
+<section class="s soft" id="demo">
+  <div class="wrap demo">
+    <div class="demo-intro reveal">
+      <span class="eyebrow">Book a free demo</span>
+      <h2>Tell us what you want to build.</h2>
+      <p>Fill in a few details and we'll contact you within one business day to set up a short demo, on a call or on WhatsApp.</p>
+      <ul class="ticks">
+        <li>Free, no obligation</li>
+        <li>Takes about 15 minutes</li>
+        <li>A clear plan and price for your project</li>
+      </ul>
+    </div>
+    <form class="demo-form reveal" id="demo-form" action="https://formsubmit.co/hello@knowmindsmedia.com" method="POST" novalidate>
+      <input type="hidden" name="_subject" value="New demo request — knowmindsmedia.com">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row">
+        <label>Your name<input name="Name" required autocomplete="name" placeholder="e.g. John Carter"></label>
+        <label>Business name<input name="Business" required autocomplete="organization" placeholder="e.g. Acme Dental"></label>
+      </div>
+      <div class="row">
+        <label>WhatsApp / phone<input name="Phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="With country code, e.g. +1 555 123 4567" pattern="[0-9+() \-]{7,20}"></label>
+        <label>Email<input name="Email" type="email" required autocomplete="email" placeholder="you@business.com"></label>
+      </div>
+      <div class="row">
+        <label>City &amp; country<input name="City" required autocomplete="address-level2" placeholder="e.g. Dubai, UAE"></label>
+        <label>Type of business
+          <select name="Business type" required>
+            <option value="" selected disabled>Choose one</option>
+            <option>Startup / tech company</option><option>E-commerce / online store</option><option>Agency / consultancy</option>
+            <option>Salon / parlour</option><option>Clinic / dentist / doctor</option><option>Restaurant / café</option>
+            <option>Gym / fitness</option><option>Shop / retail</option><option>Real estate</option><option>Other</option>
+          </select></label>
+      </div>
+      <label>Project budget
+        <select name="Budget" required>
+          <option value="" selected disabled>Choose a range</option>
+          <option>Under ₹15,000 (under $200)</option>
+          <option>₹15,000 – ₹50,000 ($200 – $600)</option>
+          <option>₹50,000 – ₹2 lakh ($600 – $2,500)</option>
+          <option>Above ₹2 lakh (above $2,500)</option>
+          <option>Not sure yet — I need advice</option>
+        </select></label>
+      <fieldset>
+        <legend>Interested in <span class="opt">(choose at least one)</span></legend>
+        <div class="pills">
+          <label><input type="checkbox" name="Interested in" value="Website"><span>Website</span></label>
+          <label><input type="checkbox" name="Interested in" value="App"><span>App</span></label>
+          <label><input type="checkbox" name="Interested in" value="AI agent"><span>AI agent</span></label>
+          <label><input type="checkbox" name="Interested in" value="WhatsApp automation"><span>WhatsApp automation</span></label>
+          <label><input type="checkbox" name="Interested in" value="n8n automation"><span>n8n automation</span></label>
+          <label><input type="checkbox" name="Interested in" value="Google Business Profile"><span>Google listing</span></label>
+        </div>
+      </fieldset>
+      <label><span>Anything else? <span class="opt">(optional)</span></span><textarea name="Message" rows="3" placeholder="e.g. We need a booking app with online payments"></textarea></label>
+      <button class="btn" type="submit">Request my free demo</button>
+      <p class="form-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="s" id="faq">
+  <div class="wrap faq reveal">
+    <h2 class="sec">Common questions</h2>
+    <details><summary>What does KnowMinds Media build?</summary><p>Custom websites, e-commerce stores, mobile apps, CRMs and admin panels, plus AI agents and WhatsApp and n8n automations that connect them.</p></details>
+    <details><summary>How much does it cost?</summary><p>It depends on what you need. Tell us a few lines about your project and we'll send a clear plan and price, with no obligation.</p></details>
+    <details><summary>How long does it take to go live?</summary><p>Most business websites and WhatsApp setups are live within a few days of getting your details, photos and content. Apps take longer, and we'll give you a timeline before we start.</p></details>
+    <details><summary>Do you work with clients outside India?</summary><p>Yes. We're based in Odisha, India and work with businesses across India and abroad, including the USA. Everything can be done online.</p></details>
+    <details><summary>I'm not technical. Will I have to manage anything?</summary><p>No. We handle the setup, hosting, updates and fixes. You just tell us what you need changed.</p></details>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap reveal">
+    <h2>What do you want to build?</h2>
+    <p>Tell us what you need. We'll reply within one business day.</p>
+    <div class="acts">
+      <a class="btn" href="#demo">Book a free demo</a>
+      <a class="btn ghost-d" href="/post-requirement.html">Post your requirement</a>
+    </div>
+    <small>hello@knowmindsmedia.com · Mon–Sat, 10 AM–7 PM IST</small>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="/v2/"><img src="/img/logo.webp" alt="" width="51" height="40">KnowMinds Media</a>
+        <p>Web, app and AI automation studio.<br>3rd floor, Sehnaz House, Halidpadia, Dewligrameshwar,<br>Jagatsinghpur, Odisha 754103, India</p>
+      </div>
+      <div><h4>Services</h4><ul><li><a href="#services">Website development</a></li><li><a href="#services">App development</a></li><li><a href="#automation">AI &amp; automation</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#work">Our work</a></li><li><a href="#process">How we work</a></li><li><a href="/post-requirement.html">Post a requirement</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:hello@knowmindsmedia.com">hello@knowmindsmedia.com</a></li><li>Mon–Sat, 10 AM–7 PM IST</li><li><a href="/privacy-policy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms of Service</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 KnowMinds Media. All rights reserved.</span><span>Jagatsinghpur · Odisha · India</span></div>
+  </div>
+</footer>
+
+<div class="bar" id="bar" aria-hidden="true">
+  <div class="wrap"><span>Have a website or app project in mind?</span><a class="btn sm" href="#demo" tabindex="-1">Book a free demo</a></div>
+</div>
+
+<script src="/script.js" defer></script>
+<script>
+(function () {
+  var b = document.getElementById('show-all'), apps = document.getElementById('apps');
+  if (b && apps) b.addEventListener('click', function () {
+    var all = apps.classList.toggle('all');
+    b.textContent = all ? 'Show fewer apps' : 'Show all 13 apps';
+    b.setAttribute('aria-expanded', all ? 'true' : 'false');
+  });
+  var bar = document.getElementById('bar'), hero = document.querySelector('.hero'),
+      demo = document.getElementById('demo'), close = document.querySelector('.close');
+  function vis(el) { var r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }
+  function upd() {
+    var on = hero.getBoundingClientRect().bottom < 0 && !vis(demo) && !vis(close);
+    bar.classList.toggle('on', on);
+    bar.setAttribute('aria-hidden', on ? 'false' : 'true');
+    bar.querySelector('a').tabIndex = on ? 0 : -1;
+  }
+  addEventListener('scroll', upd, { passive: true }); upd();
+})();
+</script>
+</body>
+</html>
