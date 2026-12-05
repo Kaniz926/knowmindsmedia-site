@@ -47,6 +47,18 @@
 .kmc-hp{position:absolute;left:-9999px;width:1px;height:1px}\
 .kmc-foot{font-size:11.5px;color:#556274;text-align:center;padding:0 12px 10px;background:#fff}\
 @media (max-width:520px){.kmc{right:0;bottom:0;width:100vw;max-width:100vw;height:100%;max-height:100%;border-radius:0}.kmc-launch{right:14px;bottom:14px;padding:13px}.kmc-launch span{display:none}}\
+html[data-theme=dark] .kmc{background:#101c2d;border-color:#22344b;color:#dbe4ef}\
+html[data-theme=dark] .kmc-h{background:#06101c;border-bottom:1px solid #22344b}\
+html[data-theme=dark] .kmc-log,html[data-theme=dark] .kmc-q{background:#0a1320}\
+html[data-theme=dark] .kmc-m.bot,html[data-theme=dark] .kmc-typing,html[data-theme=dark] .kmc-m.sum{background:#101c2d;border-color:#2b3f58}\
+html[data-theme=dark] .kmc-m.me{background:#3b7bf0}\
+html[data-theme=dark] .kmc-m a,html[data-theme=dark] .kmc-foot a{color:#7eaaff}\
+html[data-theme=dark] .kmc-m.sum dt,html[data-theme=dark] .kmc-foot{color:#97a7bb}\
+html[data-theme=dark] .kmc-q button{background:#101c2d;color:#9fc0ff;border-color:#33507a}\
+html[data-theme=dark] .kmc-q button:hover{background:#14294a}\
+html[data-theme=dark] .kmc-f,html[data-theme=dark] .kmc-foot{background:#101c2d;border-color:#22344b}\
+html[data-theme=dark] .kmc-f input[type=text]{background:#0a1320;color:#dbe4ef;border-color:#33475f}\
+html[data-theme=dark] .kmc-launch{background:#3b7bf0}\
 @media (prefers-reduced-motion:reduce){.kmc-typing i{animation:none}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
