@@ -276,20 +276,30 @@
         <label>Business name<input name="Business" required autocomplete="organization" placeholder="e.g. Glow Salon"></label>
       </div>
       <div class="row">
-        <label>WhatsApp / phone<input name="Phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number" pattern="[0-9+ \-]{10,15}"></label>
-        <label>Email <span class="opt">(optional)</span><input name="Email" type="email" autocomplete="email" placeholder="you@business.com"></label>
+        <label>WhatsApp / phone<input name="Phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="With country code, e.g. +1 555 123 4567" pattern="[0-9+() \-]{7,20}"></label>
+        <label>Email<input name="Email" type="email" required autocomplete="email" placeholder="you@business.com"></label>
       </div>
       <div class="row">
-        <label>City<input name="City" required autocomplete="address-level2" placeholder="e.g. Bhubaneswar"></label>
+        <label>City &amp; country<input name="City" required autocomplete="address-level2" placeholder="e.g. Dubai, UAE or Bhubaneswar, India"></label>
         <label>Type of business
           <select name="Business type" required>
             <option value="" selected disabled>Choose one</option>
+            <option>Startup / tech company</option><option>E-commerce / online store</option><option>Agency / consultancy</option>
             <option>Salon / parlour</option><option>Clinic / dentist / doctor</option><option>Restaurant / café</option>
             <option>Gym / fitness</option><option>Shop / retail</option><option>Real estate</option><option>Other</option>
           </select></label>
       </div>
+      <label>Project budget
+        <select name="Budget" required>
+          <option value="" selected disabled>Choose a range</option>
+          <option>Under ₹15,000 (under $200)</option>
+          <option>₹15,000 – ₹50,000 ($200 – $600)</option>
+          <option>₹50,000 – ₹2 lakh ($600 – $2,500)</option>
+          <option>Above ₹2 lakh (above $2,500)</option>
+          <option>Not sure yet — I need advice</option>
+        </select></label>
       <fieldset>
-        <legend>Interested in</legend>
+        <legend>Interested in <span class="opt">(choose at least one)</span></legend>
         <div class="pills">
           <label><input type="checkbox" name="Interested in" value="WhatsApp automation"><span>WhatsApp automation</span></label>
           <label><input type="checkbox" name="Interested in" value="Website"><span>Website</span></label>

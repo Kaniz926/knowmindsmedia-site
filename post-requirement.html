@@ -65,12 +65,16 @@
       <option>Social media / Instagram management</option><option>Google listing / local SEO</option>
       <option>Logo / graphic design</option><option>Something else</option>
     </select></label>
-  <label>Describe your requirement<textarea name="Requirement" rows="4" required placeholder="e.g. I run a salon in Cuttack and need a website where customers can see prices and book appointments"></textarea></label>
+  <label>Describe your requirement<textarea name="Requirement" rows="4" required data-minlen="20" placeholder="e.g. I run a salon in Cuttack and need a website where customers can see prices and book appointments"></textarea></label>
   <div class="row">
-    <label>Budget <span class="opt">(optional)</span>
-      <select name="Budget">
-        <option value="" selected>Not sure yet</option>
-        <option>Under ₹5,000</option><option>₹5,000 – ₹15,000</option><option>₹15,000 – ₹50,000</option><option>Above ₹50,000</option>
+    <label>Budget
+      <select name="Budget" required>
+        <option value="" selected disabled>Choose a range</option>
+        <option>Under ₹15,000 (under $200)</option>
+        <option>₹15,000 – ₹50,000 ($200 – $600)</option>
+        <option>₹50,000 – ₹2 lakh ($600 – $2,500)</option>
+        <option>Above ₹2 lakh (above $2,500)</option>
+        <option>Not sure yet — I need advice</option>
       </select></label>
     <label>When do you need it?
       <select name="Timeline" required>
@@ -80,11 +84,11 @@
   </div>
   <div class="row">
     <label>Your name<input name="Name" required autocomplete="name" placeholder="e.g. Rakesh Das"></label>
-    <label>City<input name="City" required autocomplete="address-level2" placeholder="e.g. Bhubaneswar"></label>
+    <label>City &amp; country<input name="City" required autocomplete="address-level2" placeholder="e.g. Dubai, UAE or Bhubaneswar, India"></label>
   </div>
   <div class="row">
-    <label>WhatsApp / phone<input name="Phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number" pattern="[0-9+ \-]{10,15}"></label>
-    <label>Email <span class="opt">(optional)</span><input name="Email" type="email" autocomplete="email" placeholder="you@business.com"></label>
+    <label>WhatsApp / phone<input name="Phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="With country code, e.g. +1 555 123 4567" pattern="[0-9+() \-]{7,20}"></label>
+    <label>Email<input name="Email" type="email" required autocomplete="email" placeholder="you@business.com"></label>
   </div>
   <button class="btn" type="submit">Post my requirement</button>
   <p class="form-msg" role="status" aria-live="polite"></p>
@@ -117,12 +121,27 @@
     var em = form.querySelector('input[type=email]');
     if (em.value && !/^\S+@\S+\.\S+$/.test(em.value)) { em.classList.add('invalid'); ok = false; }
     if (!ok) { msg.className = 'form-msg err'; msg.textContent = 'Please fill in the highlighted fields.'; return; }
+    var guard = window.kmLeadGuard ? window.kmLeadGuard.check(form) : { ok: true };
+    if (guard.error) {
+      if (guard.field) guard.field.classList.add('invalid');
+      msg.className = 'form-msg err'; msg.textContent = guard.error;
+      return;
+    }
+    if (guard.spam) { // pretend success so bots don't retry; nothing is sent
+      form.reset(); setTimeout(function () { form.querySelectorAll('.invalid').forEach(function (x) { x.classList.remove('invalid'); }); }, 0);
+      msg.className = 'form-msg ok';
+      msg.textContent = 'Thank you! Your requirement is posted. We will contact you within one business day.';
+      btn.disabled = true; btn.textContent = 'Requirement posted';
+      return;
+    }
+    var data = new FormData(form);
+    if (window.kmLeadGuard) window.kmLeadGuard.tag(data);
     btn.disabled = true; btn.textContent = 'Sending…';
     msg.className = 'form-msg'; msg.textContent = '';
-    fetch('https://formsubmit.co/ajax/hello@knowmindsmedia.com', { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) })
+    fetch('https://formsubmit.co/ajax/hello@knowmindsmedia.com', { method: 'POST', headers: { 'Accept': 'application/json' }, body: data })
       .then(function (r) { return r.json().then(function (d) { if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || 'failed'); }); })
       .then(function () {
-        form.reset();
+        form.reset(); setTimeout(function () { form.querySelectorAll('.invalid').forEach(function (x) { x.classList.remove('invalid'); }); }, 0);
         msg.className = 'form-msg ok';
         msg.textContent = 'Thank you! Your requirement is posted. We will contact you within one business day.';
         btn.textContent = 'Requirement posted';

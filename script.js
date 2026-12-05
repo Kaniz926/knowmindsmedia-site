@@ -1,3 +1,77 @@
+// Lead guard: filters bot / junk enquiries before they reach the inbox,
+// and tags each real enquiry with where the visitor came from (e.g. Google Ads).
+window.kmLeadGuard = (function () {
+  var loadedAt = Date.now();
+  var MIN_SECONDS = 4; // real people take longer than this to fill a form
+  var DISPOSABLE = ['mailinator.com', 'guerrillamail.com', 'guerrillamail.net', 'sharklasers.com', '10minutemail.com',
+    'tempmail.com', 'temp-mail.org', 'tempmail.net', 'yopmail.com', 'trashmail.com', 'getnada.com', 'dispostable.com',
+    'fakeinbox.com', 'throwawaymail.com', 'maildrop.cc', 'mintemail.com', 'emailondeck.com', 'mohmal.com', 'tempail.com',
+    'mailnesia.com', 'spamgourmet.com', 'moakt.com', 'burnermail.io'];
+
+  // Remember how the visitor first arrived (survives moving between pages).
+  try {
+    var q = new URLSearchParams(location.search);
+    if (!sessionStorage.getItem('km_source')) {
+      var src = q.get('gclid') || q.get('gbraid') || q.get('wbraid') ? 'Google Ads'
+        : q.get('utm_source') ? (q.get('utm_source') + (q.get('utm_medium') ? ' / ' + q.get('utm_medium') : ''))
+        : document.referrer && document.referrer.indexOf(location.host) === -1 ? document.referrer.split('/')[2]
+        : 'Direct';
+      sessionStorage.setItem('km_source', src);
+      if (q.get('utm_term')) sessionStorage.setItem('km_term', q.get('utm_term'));
+    }
+  } catch (e) {}
+
+  function visibleText(form) {
+    var out = [];
+    form.querySelectorAll('input:not([type=hidden]):not(.hp), textarea').forEach(function (el) { out.push(el.value || ''); });
+    return out.join(' ');
+  }
+
+  // Returns {spam:true} (drop silently), {error:'msg', field:el} (show to visitor) or {ok:true}.
+  function check(form) {
+    var hp = form.querySelector('.hp');
+    if (hp && hp.value) return { spam: true };
+    if ((Date.now() - loadedAt) / 1000 < MIN_SECONDS) return { spam: true };
+
+    var text = visibleText(form);
+    if ((text.match(/https?:\/\/|www\./gi) || []).length > 1) return { spam: true };
+    if (/[Ѐ-ӿ]/.test(text)) return { spam: true };
+    if (/\b(viagra|casino|crypto ?invest|bitcoin|seo backlinks?|guest post|loan offer|forex)\b/i.test(text)) return { spam: true };
+
+    var name = form.querySelector('[name=Name]');
+    if (name && /https?:|www\.|\d{3,}/i.test(name.value)) return { spam: true };
+
+    var em = form.querySelector('input[type=email]');
+    if (em && em.value) {
+      var domain = (em.value.split('@')[1] || '').toLowerCase().trim();
+      if (DISPOSABLE.indexOf(domain) > -1) {
+        return { error: 'Please use your real email address. Temporary email addresses are not accepted.', field: em };
+      }
+    }
+
+    var minEls = form.querySelectorAll('[data-minlen]');
+    for (var i = 0; i < minEls.length; i++) {
+      var need = parseInt(minEls[i].getAttribute('data-minlen'), 10);
+      if (minEls[i].value.trim().length < need) {
+        return { error: 'Please describe your project in a little more detail (at least ' + need + ' characters).', field: minEls[i] };
+      }
+    }
+    return { ok: true };
+  }
+
+  function tag(data) {
+    try {
+      data.append('Came from', sessionStorage.getItem('km_source') || 'Direct');
+      var term = sessionStorage.getItem('km_term');
+      if (term) data.append('Search term', term);
+    } catch (e) { data.append('Came from', 'Unknown'); }
+    data.append('Page', location.pathname);
+    return data;
+  }
+
+  return { check: check, tag: tag };
+})();
+
 (function () {
   var root = document.documentElement;
   var tbtn = document.querySelector('.theme-btn');
@@ -48,14 +122,34 @@
       if (!ok) { msg.className = 'form-msg err'; msg.textContent = 'Please fill in the highlighted fields.'; return; }
       var data = new FormData(form);
       var picks = data.getAll('Interested in');
+      if (!picks.length) {
+        var pills = form.querySelector('.pills');
+        if (pills) pills.classList.add('invalid');
+        msg.className = 'form-msg err'; msg.textContent = 'Please choose at least one service you are interested in.';
+        return;
+      }
+      var guard = window.kmLeadGuard ? window.kmLeadGuard.check(form) : { ok: true };
+      if (guard.error) {
+        if (guard.field) guard.field.classList.add('invalid');
+        msg.className = 'form-msg err'; msg.textContent = guard.error;
+        return;
+      }
+      if (guard.spam) { // pretend success so bots don't retry; nothing is sent
+        form.reset(); setTimeout(function () { form.querySelectorAll('.invalid').forEach(function (x) { x.classList.remove('invalid'); }); }, 0);
+        msg.className = 'form-msg ok';
+        msg.textContent = 'Thank you! We\'ve got your request and will contact you within one business day.';
+        btn.disabled = true; btn.textContent = 'Request sent';
+        return;
+      }
       data.delete('Interested in');
-      data.append('Interested in', picks.join(', ') || 'Not specified');
+      data.append('Interested in', picks.join(', '));
+      if (window.kmLeadGuard) window.kmLeadGuard.tag(data);
       btn.disabled = true; btn.textContent = 'Sending…';
       msg.className = 'form-msg'; msg.textContent = '';
       fetch('https://formsubmit.co/ajax/hello@knowmindsmedia.com', { method: 'POST', headers: { 'Accept': 'application/json' }, body: data })
         .then(function (r) { return r.json().then(function (d) { if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || 'failed'); }); })
         .then(function () {
-          form.reset();
+          form.reset(); setTimeout(function () { form.querySelectorAll('.invalid').forEach(function (x) { x.classList.remove('invalid'); }); }, 0);
           msg.className = 'form-msg ok';
           msg.textContent = 'Thank you! We\'ve got your request and will contact you within one business day.';
           btn.textContent = 'Request sent';
@@ -67,6 +161,11 @@
         });
     });
     form.addEventListener('input', function (e) { e.target.classList.remove('invalid'); });
+    form.addEventListener('change', function (e) {
+      e.target.classList.remove('invalid');
+      var pills = form.querySelector('.pills');
+      if (pills && e.target.name === 'Interested in') pills.classList.remove('invalid');
+    });
   }
 
 
